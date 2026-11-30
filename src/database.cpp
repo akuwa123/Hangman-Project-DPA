@@ -1,43 +1,35 @@
 
-#include "game_logic.h"
-#include <cstdlib>
-#include <ctime>
-#include <algorithm>
-#include <cctype>
+#include "database.h"
 
-// Mengambil kata secara acak
-string pilihKata(vector<string> daftarKata) {
-    if (daftarKata.empty()) {
-        return "";
+bool loadDatabase(string namaFile, Database &data) {
+    ifstream file(namaFile);
+
+    if (!file.is_open()) {
+        cout << "Database tidak ditemukan!\n";
+        return false;
     }
 
-    int acak = rand() % daftarKata.size();
+    string baris;
+    string kategori = "";
 
-    return daftarKata[acak];
-}
+    while (getline(file, baris)) {
 
-// Mengubah huruf menjadi kapital
-string ubahKapital(string teks) {
-    transform(teks.begin(), teks.end(), teks.begin(),
-        [](unsigned char c) {
-            return toupper(c);
-        });
+        if (baris.empty()) {
+            continue;
+        }
 
-    return teks;
-}
+        // Membaca nama kategori
+        if (baris[0] == '[' && baris.back() == ']') {
+            kategori = baris.substr(1, baris.length() - 2);
+            data[kategori];
+        }
 
-// Memeriksa jawaban
-bool cekJawaban(string jawaban, string kataAsli) {
-    return ubahKapital(jawaban) == ubahKapital(kataAsli);
-}
-
-// Menyembunyikan seluruh huruf
-string sembunyikanKata(string kata) {
-    string hasil = "";
-
-    for (int i = 0; i < kata.length(); i++) {
-        hasil += "_ ";
+        // Membaca kata
+        else if (!kategori.empty()) {
+            data[kategori].push_back(baris);
+        }
     }
 
-    return hasil;
+    file.close();
+    return true;
 }
