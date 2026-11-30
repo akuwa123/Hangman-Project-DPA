@@ -7,7 +7,6 @@
 int tentukanNyawa(int tingkatKesulitan);
 int tentukanBocoran(int tingkatKesulitan);
 
-#include <string>
 
 
 bool hurufAda(std::string kata, char tebakan);
