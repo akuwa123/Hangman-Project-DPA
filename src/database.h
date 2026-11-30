@@ -1,17 +1,18 @@
+#ifndef DATABASE_H
+#define DATABASE_H
 
-#ifndef GAME_LOGIC_H
-#define GAME_LOGIC_H
-
-#include <iostream>
 #include <string>
 #include <vector>
+#include <map>
 
-using namespace std;
+using Database = std::map<std::string, std::vector<std::string>>;
 
-string pilihKata(vector<string> daftarKata);
+bool loadDatabase(const std::string& namaFile, Database& data);
 
-bool cekJawaban(string jawaban, string kataAsli);
-
-string sembunyikanKata(string kata);
+bool ambilKataAcak(
+    const Database& data,
+    std::string& kata,
+    std::string& kategori
+);
 
 #endif
