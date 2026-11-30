@@ -10,7 +10,7 @@ const int WARNA_MERAH   = 3;
 const int WARNA_KUNING  = 4;
 const int WARNA_BIRU    = 5;
 const int WARNA_MAGENTA = 6;
-const int WARNA_PUTIH  
+const int WARNA_PUTIH   = 7;
 
 bool adaHuruf(string teks, char c) {
     for (int i = 0; i < (int)teks.length(); i++) {
