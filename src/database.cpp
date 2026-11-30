@@ -1,8 +1,8 @@
 
 #include "database.h"
 
-bool loadDatabase(string namaFile, Database &data) {
-    ifstream file(namaFile);
+bool loadDatabase(string kata.txt, Database &data) {
+    ifstream file(kata.txt);
 
     if (!file.is_open()) {
         cout << "Database tidak ditemukan!\n";
